@@ -310,3 +310,14 @@ html.lb-lock body{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 .gv-ctl .i-off{display:none}
 .gv-ctl button[aria-pressed="true"] .i-on{display:none}.gv-ctl button[aria-pressed="true"] .i-off{display:block}
 .gv-ctl .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Twee reeksen: schakelaar met twee knoppen en het aantal werken, zodat duidelijk is dat er twee reeksen zijn en dat je kan klikken */
+.ed-tabs{grid-column:5/9;gap:0;width:fit-content;padding:4px;border:1px solid var(--ink);border-radius:999px}
+.ed-note{grid-column:9/11;padding-top:.6rem}
+.ed-tabs button{opacity:1;border:0;border-radius:999px;padding:.55rem 1.25rem;min-height:44px;display:inline-flex;align-items:center;gap:.55rem;transition:background .2s,color .2s}
+.ed-tabs button:hover{background:#efefef}
+.ed-tabs button[aria-selected=true]{background:var(--ink);color:#fff}
+.ed-tabs .tab-n{font-size:.75rem;line-height:1;min-width:1.6rem;padding:.3rem .45rem;border-radius:999px;background:#ececec;color:var(--ink);text-align:center}
+.ed-tabs button[aria-selected=true] .tab-n{background:rgba(255,255,255,.2);color:#fff}
+.ed-tabs button:focus-visible{outline-offset:3px}
+@media (max-width:900px){.ed-tabs{width:100%;display:grid;grid-template-columns:1fr 1fr}.ed-tabs button{justify-content:center;padding:.55rem .75rem}}
+@media (min-width:901px) and (max-width:1199px){.ed-note{grid-column:5/11;padding-top:4.4rem}}
