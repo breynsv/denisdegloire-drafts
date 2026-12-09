@@ -301,3 +301,12 @@ html.lb-lock body{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 @media (min-width:1360px){.ed-phone-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gut)}.ed-phone-row a:last-child{grid-column:2/4}}
 /* Bezoek, mobiel: Mail naast Route, daarna Bel en WhatsApp */
 @media (max-width:600px){.bezoek .acts a[href^="mailto:"]{order:1}.bezoek .acts a[href^="tel:"]{order:2}.bezoek .acts a[href*="wa.me"]{order:3}}
+/* Video: icoontjes in plaats van tekst */
+.gv-ctl{gap:.5rem}
+.gv-ctl button{width:44px;height:44px;padding:0;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.45);text-decoration:none;text-shadow:none;transition:background .2s}
+.gv-ctl button:hover{background:rgba(0,0,0,.7)}
+.gv-ctl svg{width:20px;height:20px;fill:currentColor;grid-area:1/1}
+.gv-ctl svg .ln{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.gv-ctl .i-off{display:none}
+.gv-ctl button[aria-pressed="true"] .i-on{display:none}.gv-ctl button[aria-pressed="true"] .i-off{display:block}
+.gv-ctl .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
