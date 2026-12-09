@@ -33,7 +33,8 @@
       function hold() { held = true; stop(); window.clearTimeout(back); }
       function free() { held = false; run(); }
       var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-      if (fine) { c.addEventListener('mouseenter', hold); c.addEventListener('mouseleave', free); }
+      var bar = c.querySelector('.ed-bar') || c;
+      if (fine) { bar.addEventListener('mouseenter', hold); bar.addEventListener('mouseleave', free); }
       c.addEventListener('focusin', function (e) { if (e.target.matches && e.target.matches(':focus-visible')) hold(); }); c.addEventListener('focusout', free);
       c.addEventListener('touchstart', hold, { passive: true });
       c.addEventListener('touchend', function () { window.clearTimeout(back); back = window.setTimeout(free, 6000); }, { passive: true });
