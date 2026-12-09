@@ -289,3 +289,13 @@ html.lb-lock body{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 
 /* Bezoek: smallere kop, bredere kolommen voor status en kaart */
 @media (min-width:901px){.bezoek>.s-head{grid-column:1/4}.bezoek>.bz{grid-column:4/13}}
+/* Bezoek: kaart even hoog als de tekstkolom (desktop); bijsnijden vanaf links boven zodat het adreskaartje blijft staan */
+@media (min-width:901px){.bezoek .bz{align-items:stretch}.bezoek .bz-map{display:flex}.bezoek .map-box.map-google{aspect-ratio:auto;height:auto;flex:1;min-height:420px}.bezoek .map-google .mapbtn .map-img{object-fit:cover;object-position:0 0}}
+@media (min-width:901px){.bezoek .bz-map{align-self:stretch}.bezoek .map-box.map-google{align-self:stretch;min-height:0}}
+/* Elders: minder witruimte boven en onder */
+#elders{margin-top:clamp(2.5rem,5vw,4rem)}
+#elders+.ed{margin-top:clamp(2.5rem,5vw,4rem)}
+/* Contact: telefoon en e-mail naast elkaar, uitgelijnd op de kolommen eronder */
+.ed-phone-row{max-width:none;display:grid;grid-template-columns:1fr;row-gap:.35rem;justify-items:start}
+@media (min-width:701px){.ed-phone-row{display:flex;flex-wrap:wrap;column-gap:2.5rem}}
+@media (min-width:1360px){.ed-phone-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gut)}.ed-phone-row a:last-child{grid-column:2/4}}
