@@ -1,0 +1,28 @@
+/* Hero met werken: één werk tegelijk, full-bleed (cover), zachte overgang.
+   Per werk een eigen uitsnede (--pd desktop, --pm gsm); gradient onderaan houdt de naam leesbaar. */
+.hero-werken{background:#141414}
+.hero-werken .wk-slides{position:absolute;inset:0}
+.hero-werken .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
+.hero-werken .slide.is-active{opacity:1}
+.hero-werken .slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pd,50% 50%)}
+.hero-werken::after{z-index:3;background:linear-gradient(to top,rgba(0,0,0,.74) 0%,rgba(0,0,0,.36) 30%,rgba(0,0,0,0) 58%),linear-gradient(to bottom,rgba(0,0,0,.4),rgba(0,0,0,0) 20%)}
+.hero-werken .hero-title{z-index:5;text-shadow:0 1px 24px rgba(0,0,0,.35)}
+.wk-ctl{position:absolute;z-index:6;right:var(--m);bottom:clamp(1.75rem,5vh,3.5rem);display:flex;flex-direction:column;align-items:flex-end;gap:.15rem;color:#fff;font-size:.9375rem}
+.wk-cap{opacity:.95;text-shadow:0 1px 12px rgba(0,0,0,.55)}
+.wk-row{display:flex;align-items:center;margin-right:-.6rem}
+.wk-row button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-width:44px;min-height:44px;display:grid;place-items:center;padding:0;filter:drop-shadow(0 1px 6px rgba(0,0,0,.5))}
+.wk-row svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.wk-num{min-width:4.6em;text-align:center;font-variant-numeric:tabular-nums;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+.wk-row .wk-pause{padding:0 .7rem;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+.wk-row button:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+@media (max-width:900px){
+ .hero-werken .slide img{object-position:var(--pm,50% 50%)}
+ .hero-werken::after{background:linear-gradient(to top,rgba(0,0,0,.76) 0%,rgba(0,0,0,.38) 30%,rgba(0,0,0,0) 56%),linear-gradient(to bottom,rgba(0,0,0,.6),rgba(0,0,0,0) 28%)}
+ .wk-ctl{right:auto;left:1.25rem;bottom:auto;top:5.4rem;align-items:flex-start}
+ .wk-row{margin-right:0;margin-left:-.7rem}
+}
+@media (prefers-reduced-motion:reduce){.hero-werken .slide{transition:none}}
+
+/* Rond werk (Traveling in Time): op desktop gewoon cover (verhouding ~16:10, de cirkel blijft rond); op smalle schermen niet croppen maar volledig tonen op de donkere grond. */
+.hero-werken .slide-rond{background:#000}
+@media (max-width:760px){.hero-werken .slide-rond img{object-fit:contain;object-position:50% 50%}}

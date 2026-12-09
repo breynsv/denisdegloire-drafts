@@ -1,0 +1,17 @@
+/* Atelierfoto-hero: zwart-wit basis, kleur alleen op de doeken (mix-blend-mode: color).
+   Vloeiend: elk doek faded zacht in (alleen opacity, vaste masker), met overlappende vertraging.
+   Eén blend-laag (.tint) in plaats van twaalf; de animatie start pas als alle beelden gedecodeerd zijn (.is-ready). */
+.hero-kleur{container-type:size}
+.hero-kleur::after{z-index:3}
+.hero-kleur .cover{position:absolute;left:50%;top:50%;width:max(100cqw,150cqh);aspect-ratio:3/2;transform:translate(-50%,-50%);container-type:inline-size;isolation:isolate;overflow:hidden}
+.hero-kleur .cover>img.bw{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.hero-kleur .tint{position:absolute;inset:0;mix-blend-mode:color}
+.hero-kleur .p{position:absolute;inset:0}
+.hero-kleur .g{position:absolute;inset:0;
+ -webkit-mask-image:radial-gradient(circle at var(--cx) var(--cy),#000 calc(var(--rmax)*1cqw - 5cqw),transparent calc(var(--rmax)*1cqw));
+ mask-image:radial-gradient(circle at var(--cx) var(--cy),#000 calc(var(--rmax)*1cqw - 5cqw),transparent calc(var(--rmax)*1cqw));
+ animation:stain 2.4s cubic-bezier(.45,0,.55,1) calc(var(--delay)*1.5) both;animation-play-state:paused}
+.hero-kleur.is-ready .g{animation-play-state:running}
+.hero-kleur .g img{position:absolute;inset:0;width:100%;height:100%;filter:saturate(1.25) contrast(1.05)}
+@keyframes stain{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.hero-kleur .g{animation:none;opacity:1}}
