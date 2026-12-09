@@ -299,3 +299,5 @@ html.lb-lock body{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 .ed-phone-row{max-width:none;display:grid;grid-template-columns:1fr;row-gap:.35rem;justify-items:start}
 @media (min-width:701px){.ed-phone-row{display:flex;flex-wrap:wrap;column-gap:2.5rem}}
 @media (min-width:1360px){.ed-phone-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gut)}.ed-phone-row a:last-child{grid-column:2/4}}
+/* Bezoek, mobiel: Mail naast Route, daarna Bel en WhatsApp */
+@media (max-width:600px){.bezoek .acts a[href^="mailto:"]{order:1}.bezoek .acts a[href^="tel:"]{order:2}.bezoek .acts a[href*="wa.me"]{order:3}}

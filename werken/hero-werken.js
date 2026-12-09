@@ -13,7 +13,7 @@
     num.textContent = p2(i + 1) + ' / ' + p2(sl.length);
   }
   function stop() { if (tm) { window.clearInterval(tm); tm = null; } }
-  function go() { stop(); tm = window.setInterval(function () { show(i + 1); }, 6000); }
+  function go() { stop(); tm = window.setInterval(function () { show(i + 1); }, 3000); }
   h.querySelector('[data-wkprev]').addEventListener('click', function () { show(i - 1); if (playing && !held) go(); });
   h.querySelector('[data-wknext]').addEventListener('click', function () { show(i + 1); if (playing && !held) go(); });
   /* Geen pauzeknop: pauze bij hover, focus en aanraking; geen autoplay bij reduced motion (WCAG 2.2.2). */
