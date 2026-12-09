@@ -16,16 +16,16 @@
   function go() { stop(); tm = window.setInterval(function () { show(i + 1); }, 3000); }
   h.querySelector('[data-wkprev]').addEventListener('click', function () { show(i - 1); if (playing && !held) go(); });
   h.querySelector('[data-wknext]').addEventListener('click', function () { show(i + 1); if (playing && !held) go(); });
-  /* Geen pauzeknop: pauze bij hover, focus en aanraking; geen autoplay bij reduced motion (WCAG 2.2.2). */
+  /* Pauze alleen bij de bediening (pijltjes): hover, focus en aanraking daar. De hero vult het scherm, dus pauze bij hover
+     of aanraking van de hele hero hield hem bijna altijd stil. Geen autoplay bij reduced motion (WCAG 2.2.2). */
   function hold() { held = true; stop(); }
   function free() { held = false; if (playing && !document.hidden) go(); }
-  var tt = null;
+  var ctl = h.querySelector('.wk-ctl') || h, tt = null;
   var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  if (fine) { h.addEventListener('mouseenter', hold); h.addEventListener('mouseleave', free); }
-  h.addEventListener('focusin', function (e) { if (e.target.matches && e.target.matches(':focus-visible')) hold(); }); h.addEventListener('focusout', free);
-  h.addEventListener('touchstart', hold, { passive: true });
-  h.addEventListener('touchend', function () { window.clearTimeout(tt); tt = window.setTimeout(free, 6000); }, { passive: true });
-  h.addEventListener('touchend', function () { window.clearTimeout(tt); tt = window.setTimeout(free, 8000); }, { passive: true });
+  if (fine) { ctl.addEventListener('mouseenter', hold); ctl.addEventListener('mouseleave', free); }
+  ctl.addEventListener('focusin', function (e) { if (e.target.matches && e.target.matches(':focus-visible')) hold(); }); ctl.addEventListener('focusout', free);
+  ctl.addEventListener('touchstart', function () { window.clearTimeout(tt); hold(); }, { passive: true });
+  ctl.addEventListener('touchend', function () { window.clearTimeout(tt); tt = window.setTimeout(free, 6000); }, { passive: true });
   document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else if (playing && !held) go(); });
   show(0); if (playing) go();
 })();
