@@ -286,3 +286,6 @@ html.lb-lock body{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 .map-google .map-hint{left:auto;right:.6rem;top:.6rem;bottom:auto;transform:none}
 .map-google iframe{display:block;width:100%;height:100%;border:0}
 @media (max-width:760px){.map-box.map-google{aspect-ratio:430/370}}
+
+/* Bezoek: smallere kop, bredere kolommen voor status en kaart */
+@media (min-width:901px){.bezoek>.s-head{grid-column:1/4}.bezoek>.bz{grid-column:4/13}}
