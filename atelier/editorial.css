@@ -333,3 +333,28 @@ html.lb-lock body{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 .ed-over .ed-text{max-width:60ch;margin-top:1.5rem}
 .ed-over .ed-facts{margin-top:3rem}
 }
+/* Op maat: oproep onder de stappen */
+.ed-maat-cta{margin-top:var(--gap-m,1.75rem);max-width:60ch}
+.ed-maat-cta a{color:inherit;text-decoration:underline;text-underline-offset:4px}
+.ed-maat-cta a:first-child{font-weight:500}
+
+/* Bezoekers: op gsm een carrousel (veeg opzij), de volgende foto piept in beeld */
+.ed-sheet-count{display:none}
+@media (max-width:760px){
+ .ed-sheet{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--m);scrollbar-width:none;margin-left:calc(var(--m)*-1);margin-right:calc(var(--m)*-1);padding:0 var(--m)}
+ .ed-sheet::-webkit-scrollbar{display:none}
+ .ed-sheet figure{flex:0 0 78vw;scroll-snap-align:start}
+ .ed-sheet .bz-first{order:-1}
+ .ed-sheet-count{display:block;margin-top:.9rem;font-size:.9375rem;color:var(--mut)}
+}
+
+
+/* Volledige teksten in Pers: open- en dichtklappen */
+.ed-long summary{cursor:pointer;text-decoration:underline;text-underline-offset:4px;list-style:none}
+.ed-long summary::-webkit-details-marker{display:none}
+.ed-long summary::after{content:" +";text-decoration:none;display:inline-block;margin-left:.25rem}
+.ed-long[open] summary::after{content:" –"}
+.ed-long summary:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.ed-long>div{margin-top:1rem;max-width:60ch}
+.ed-long>div p{margin:0 0 .9rem}
+.ed-long>div h3{font-size:1.0625rem;font-weight:500;margin:1.4rem 0 .4rem}

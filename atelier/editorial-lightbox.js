@@ -39,10 +39,10 @@
     k = (i + list.length) % list.length;
     var it = list[k], my = ++token, src = it.img.currentSrc || it.img.src;
     im.alt = it.img.alt; im.src = src; dlg.classList.add('is-loading');
-    var hi = new Image(); hi.onload = function () { if (my === token) { im.src = hi.src; dlg.classList.remove('is-loading'); } }; hi.src = big(it.img.src);
+    var hi = new Image(); hi.onload = function () { if (my === token) { im.src = hi.src; dlg.classList.remove('is-loading'); } }; hi.src = it.img.dataset.big || big(it.img.src);
     tt.textContent = it.title; mm.textContent = it.meta;
     var multi = list.length > 1; dlg.querySelector('.lb-prev').hidden = dlg.querySelector('.lb-next').hidden = !multi;
-    [1, -1].forEach(function (d) { var n = list[(k + d + list.length) % list.length]; if (n) (new Image()).src = big(n.img.src); });
+    [1, -1].forEach(function (d) { var n = list[(k + d + list.length) % list.length]; if (n) (new Image()).src = n.img.dataset.big || big(n.img.src); });
   }
   function lock() { scrollY = window.scrollY; document.documentElement.classList.add('lb-lock'); document.body.style.top = (-scrollY) + 'px'; }
   function unlock() {
