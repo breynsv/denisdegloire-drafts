@@ -24,12 +24,14 @@
     window.addEventListener('resize', upd);
     upd();
 
-    /* Portretten bij Over Denis: schuiven elke 3 s door en beginnen weer vooraan; geen pauzeknop,
+    /* Portretten bij Over Denis (elke 3 s) en Bij mensen thuis (data-auto, elke 2,5 s): schuiven door en beginnen weer vooraan; geen pauzeknop,
+       niet zolang een foto groot open staat (lightbox),
        wel pauze bij hover, focus, aanraking, buiten beeld en bij een verborgen tab; bij reduced motion wisselt hij direct, zonder animatie. */
-    if (c.classList.contains('ec-portrait') && n > 1) {
+    var every = c.dataset.auto ? +c.dataset.auto : (c.classList.contains('ec-portrait') ? 3000 : 0);
+    if (every && n > 1) {
       var tm = null, held = false, inView = false, back = null;
       function stop() { if (tm) { window.clearInterval(tm); tm = null; } }
-      function run() { stop(); if (!held && inView && !document.hidden) tm = window.setInterval(function () { var i = idx(); go(i >= n - 1 ? 0 : i + 1); }, 3000); }
+      function run() { stop(); if (!held && inView && !document.hidden) tm = window.setInterval(function () { if (document.querySelector('dialog[open]')) return; var i = idx(); go(i >= n - 1 ? 0 : i + 1); }, every); }
       function hold() { held = true; stop(); window.clearTimeout(back); }
       function free() { held = false; run(); }
       var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -37,7 +39,6 @@
       if (fine) { bar.addEventListener('mouseenter', hold); bar.addEventListener('mouseleave', free); }
       c.addEventListener('focusin', function (e) { if (e.target.matches && e.target.matches(':focus-visible')) hold(); }); c.addEventListener('focusout', free);
       c.addEventListener('touchstart', hold, { passive: true });
-      c.addEventListener('touchend', function () { window.clearTimeout(back); back = window.setTimeout(free, 6000); }, { passive: true });
       c.addEventListener('touchend', function () { window.clearTimeout(back); back = window.setTimeout(free, 6000); }, { passive: true });
       pv.addEventListener('click', run); nx.addEventListener('click', run);
       document.addEventListener('visibilitychange', run);
@@ -72,4 +73,20 @@
     document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else if (auto && !held) go(); });
     show(0); if (auto) go();
   });
+})();
+
+(function () {
+  'use strict';
+  /* Bezoekers op gsm: teller "1 / 7" volgt de scrollstand van de carrousel. */
+  var sheet = document.querySelector('.ed-sheet'), n = document.querySelector('[data-sheet-n]');
+  if (!sheet || !n) return;
+  var figs = sheet.querySelectorAll('figure'), tick = false;
+  function upd() {
+    tick = false;
+    var w = figs[0] ? figs[0].getBoundingClientRect().width : 1;
+    var gap = parseFloat(getComputedStyle(sheet).columnGap) || 0;
+    var i = Math.round(sheet.scrollLeft / (w + gap));
+    n.textContent = Math.min(figs.length, Math.max(1, i + 1));
+  }
+  sheet.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
 })();

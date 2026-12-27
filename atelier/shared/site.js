@@ -131,7 +131,7 @@
     tabs.forEach(function (t, i) {
       t.addEventListener('click', function () { pick(t); });
       t.addEventListener('keydown', function (e) {
-        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { var n = tabs[(i + 1) % tabs.length]; n.focus(); pick(n); }
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { var n = tabs[(i + (e.key === 'ArrowLeft' ? tabs.length - 1 : 1)) % tabs.length]; n.focus(); pick(n); }
       });
     });
     pick(tabs[0]);
