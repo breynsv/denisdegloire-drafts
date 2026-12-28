@@ -23,7 +23,7 @@
     ' — groot bekijken': [' — agrandir', ' — view large'],
     'Werk in het groot': ['Œuvre en grand', 'Work in large view']
   };
-  window.ddgT = function (nl) { var r = DICT[nl]; return r && LANG === 'fr' ? r[0] : r && LANG === 'en' ? r[1] : nl; };
+  window.ddgT = function (nl) { var r = DICT[nl], t = r && LANG === 'fr' ? r[0] : r && LANG === 'en' ? r[1] : nl; return t.replace(/(\d) (uur|h|pm|am)\b/g, '$1\u00a0$2'); };
 })();
 (function () {
   'use strict';

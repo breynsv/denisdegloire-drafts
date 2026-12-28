@@ -149,7 +149,7 @@ def work_titles(s):
 
 
 def translate_str(t, lang, titles, missing):
-    key = t.strip()
+    key = t.strip().replace("\u00a0", " ")
     if not key or not re.search(r"[A-Za-zÀ-ÿ]{2}", key):
         return t
     if key in T:
@@ -166,6 +166,7 @@ def translate_str(t, lang, titles, missing):
             return t
     if lang == "fr":  # Franse typografie: harde spatie voor ; : ? ! » en na «, zodat die nooit alleen op een regel belanden
         new = re.sub(r" ([;:?!»])", "\u00a0\\1", new).replace("« ", "«\u00a0")
+    new = re.sub(r"(\d) (h|pm|am)\b", "\\1\u00a0\\2", new)  # "14 h", "6 pm" nooit afbreken
     lead = t[: len(t) - len(t.lstrip())]
     trail = t[len(t.rstrip()):]
     return lead + new + trail
@@ -232,7 +233,7 @@ def main():
         d = os.path.join(ATELIER, LANGS[lang]["dir"])
         os.makedirs(d, exist_ok=True)
         open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(t)
-    unused = [k for k in T if k not in html.unescape(nl)]
+    unused = [k for k in T if k not in html.unescape(nl).replace("\u00a0", " ")]
     if unused:
         print(f"Let op: {len(unused)} vertaling(en) niet meer gebruikt op de pagina:")
         for k in unused:

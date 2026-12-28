@@ -71,7 +71,7 @@ ul{padding:0;list-style:none}
 .nav-cta:hover{filter:brightness(1.12)}
 .nav-menu{display:none}
 .nav-cta .long{display:inline}
-@media (max-width:980px){
+@media (max-width:1179px){
  .nav{grid-template-columns:auto 1fr auto}
  .nav-name,.nav-pill{display:none}
  .nav-menu{display:block;position:relative;justify-self:start}

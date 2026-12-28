@@ -31,12 +31,12 @@
   /* Mobiel: de vaste pillen (Menu, Bezoek) vallen weg zolang de naam in de hero door hun strook scrolt. */
   var nav = document.getElementById('nav'), title = document.querySelector('.hero-title');
   if (!nav || !title || !window.matchMedia) return;
-  var mq = window.matchMedia('(max-width: 980px)'), tick = false;
+  var mq = window.matchMedia('(max-width: 1179px)'), tick = false;
   function upd() {
     tick = false;
     if (!mq.matches) { nav.classList.remove('nav-clear'); return; }
     var r = title.getBoundingClientRect();
-    nav.classList.toggle('nav-clear', r.bottom > 0 && r.top < 76 && window.scrollY > 4);
+    nav.classList.toggle('nav-clear', r.bottom > 76 && r.top < 76 && window.scrollY > 4);
   }
   function req() { if (!tick) { tick = true; window.requestAnimationFrame(upd); } }
   window.addEventListener('scroll', req, { passive: true });
