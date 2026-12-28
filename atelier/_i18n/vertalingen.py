@@ -9,7 +9,7 @@ T = {
 "Hoofdmenu": ("Menu principal", "Main menu"),
 "Galerie": ("Galerie", "Gallery"),
 "Interieurs": ("Intérieurs", "Interiors"),
-"Werken": ("Œuvres", "Works"),
+"Werken": ("Tableaux", "Works"),
 "Op maat": ("Sur mesure", "Commissions"),
 "Pers": ("Presse", "Press"),
 "Bezoek": ("Visiter", "Visit"),
