@@ -1,0 +1,21 @@
+# robots.txt voor www.denisdegloire.be (pas bij de livegang in de root zetten)
+User-agent: *
+Allow: /
+
+# AI-zoekmachines en -assistenten uitdrukkelijk toelaten
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://www.denisdegloire.be/sitemap.xml

@@ -1,5 +1,39 @@
 (function () {
   'use strict';
+  /* Teksten die de scripts zelf tonen, in drie talen. De taal volgt <html lang>. NL is de sleutel. */
+  var LANG = (document.documentElement.lang || 'nl').slice(0, 2);
+  var DICT = {
+    'Nu open': ['Ouvert maintenant', 'Open now'],
+    'Nu gesloten': ['Fermé maintenant', 'Closed now'],
+    'tot 18 uur': ['jusqu’à 18 h', 'until 6 pm'],
+    'opent vandaag om 14 uur': ['ouvre aujourd’hui à 14 h', 'opens today at 2 pm'],
+    'volgende opening zondag 14 uur': ['prochaine ouverture dimanche à 14 h', 'next opening Sunday at 2 pm'],
+    'volgende opening zaterdag 14 uur': ['prochaine ouverture samedi à 14 h', 'next opening Saturday at 2 pm'],
+    'Pauzeer': ['Pause', 'Pause'],
+    'Speel af': ['Lecture', 'Play'],
+    'Pauzeer de wisselende werken': ['Mettre en pause les œuvres qui défilent', 'Pause the rotating works'],
+    'Speel de wisselende werken af': ['Faire défiler les œuvres', 'Play the rotating works'],
+    'Geluid aan': ['Activer le son', 'Sound on'],
+    'Geluid uit': ['Couper le son', 'Sound off'],
+    'Sluiten': ['Fermer', 'Close'],
+    'Vorige': ['Précédent', 'Previous'],
+    'Volgende': ['Suivant', 'Next'],
+    'Bij mensen thuis': ['Chez les collectionneurs', 'In people’s homes'],
+    'Afbeelding': ['Image', 'Image'],
+    ' — groot bekijken': [' — agrandir', ' — view large'],
+    'Werk in het groot': ['Œuvre en grand', 'Work in large view']
+  };
+  /* Taalwissel: blijf bij de sectie die in beeld is (ids zijn in alle talen gelijk) */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.lang'); if (!a) return;
+    var secs = document.querySelectorAll('main section[id], section[id]'), cur = '';
+    for (var i = 0; i < secs.length; i++) { if (secs[i].getBoundingClientRect().top <= window.innerHeight * 0.35) cur = secs[i].id; }
+    if (cur && cur !== 'top') { e.preventDefault(); window.location.href = a.getAttribute('href').split('#')[0] + '#' + cur; }
+  });
+  window.ddgT = function (nl) { var r = DICT[nl], t = r && LANG === 'fr' ? r[0] : r && LANG === 'en' ? r[1] : nl; return t.replace(/(\d) (uur|h|pm|am)\b/g, '$1\u00a0$2'); };
+})();
+(function () {
+  'use strict';
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* Open of dicht, op Brusselse tijd */
@@ -16,10 +50,10 @@
     var weekend = day === 'Sat' || day === 'Sun';
     var open = weekend && mins >= 840 && mins < 1080;
     var text, sub;
-    if (open) { text = 'Nu open'; sub = 'tot 18 uur'; }
-    else if (weekend && mins < 840) { text = 'Nu gesloten'; sub = 'opent vandaag om 14 uur'; }
-    else if (day === 'Sat') { text = 'Nu gesloten'; sub = 'volgende opening zondag 14 uur'; }
-    else { text = 'Nu gesloten'; sub = 'volgende opening zaterdag 14 uur'; }
+    if (open) { text = ddgT('Nu open'); sub = ddgT('tot 18 uur'); }
+    else if (weekend && mins < 840) { text = ddgT('Nu gesloten'); sub = ddgT('opent vandaag om 14 uur'); }
+    else if (day === 'Sat') { text = ddgT('Nu gesloten'); sub = ddgT('volgende opening zondag 14 uur'); }
+    else { text = ddgT('Nu gesloten'); sub = ddgT('volgende opening zaterdag 14 uur'); }
     els.forEach(function (el) {
       el.setAttribute('data-open', open ? 'yes' : 'no');
       var t = el.querySelector('[data-status-text]'); if (t) t.textContent = text;
@@ -77,8 +111,8 @@
     function label() {
       if (!btn) return;
       btn.setAttribute('aria-pressed', playing ? 'false' : 'true');
-      btn.setAttribute('aria-label', playing ? 'Pauzeer de wisselende werken' : 'Speel de wisselende werken af');
-      btn.querySelector('span').textContent = playing ? 'Pauzeer' : 'Speel af';
+      btn.setAttribute('aria-label', playing ? ddgT('Pauzeer de wisselende werken') : ddgT('Speel de wisselende werken af'));
+      btn.querySelector('span').textContent = playing ? ddgT('Pauzeer') : ddgT('Speel af');
       btn.setAttribute('data-state', playing ? 'playing' : 'paused');
     }
     if (btn) btn.addEventListener('click', function () { playing = !playing; playing ? play() : stop(); label(); });
@@ -101,7 +135,7 @@
   if (mapBtn) mapBtn.addEventListener('click', function () {
     var box = document.querySelector('[data-map]');
     var f = document.createElement('iframe');
-    f.src = 'https://www.google.com/maps?q=Stormestraat+120,+8790+Waregem&output=embed';
+    f.src = 'https://www.google.com/maps?q=Stormestraat+120,+8790+Waregem&output=embed&hl=' + ({fr: 'fr', en: 'en'}[(document.documentElement.lang || 'nl').slice(0, 2)] || 'nl');
     f.title = 'Kaart: Stormestraat 120, Waregem'; f.loading = 'lazy'; f.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
     box.innerHTML = ''; box.appendChild(f);
   });
@@ -149,7 +183,7 @@
     }
     function go() { stop(); tm = window.setInterval(function () { show(k + 1); }, 9000); }
     function stop() { if (tm) { window.clearInterval(tm); tm = null; } }
-    function lab() { if (!pb) return; pb.setAttribute('aria-pressed', auto ? 'false' : 'true'); pb.querySelector('span').textContent = auto ? 'Pauzeer' : 'Speel af'; }
+    function lab() { if (!pb) return; pb.setAttribute('aria-pressed', auto ? 'false' : 'true'); pb.querySelector('span').textContent = auto ? ddgT('Pauzeer') : ddgT('Speel af'); }
     st.querySelector('[data-qprev]').addEventListener('click', function () { show(k - 1); if (auto) go(); });
     st.querySelector('[data-qnext]').addEventListener('click', function () { show(k + 1); if (auto) go(); });
     if (pb) pb.addEventListener('click', function () { auto = !auto; auto ? go() : stop(); lab(); });
