@@ -367,3 +367,6 @@ html.lb-lock body{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 .nav-drop .nav-langs{margin:.35rem 0 0;padding:.35rem 0 0;border-left:0;border-top:1px solid var(--nav-bd)}
 .nav-drop .nav-langs a{flex:1;justify-content:center;opacity:.6}
 .nav-drop .nav-langs a[aria-current]{opacity:1}
+
+/* Telefoonnummers nooit afbreken */
+a[href^="tel:"]{white-space:nowrap}
