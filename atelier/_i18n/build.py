@@ -10,6 +10,7 @@ SEO: canonical, hreflang en JSON-LD wijzen naar het echte domein (SITE). Zolang 
 op github.io is, blijft noindex staan; bij de livegang: zie _livegang/LEESMIJ.md.
 """
 import html, json, os, re, sys
+sys.dont_write_bytecode = True
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ATELIER = os.path.dirname(HERE)
