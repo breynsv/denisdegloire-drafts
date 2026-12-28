@@ -33,7 +33,7 @@ T = {
 "Mail": ("E-mail", "Email"),
 "Google Maps: 4,5 ★ uit 26 beoordelingen": ("Google Maps : 4,5 ★ sur 26 avis", "Google Maps: 4.5 ★ from 26 reviews"),
 "Klik voor de interactieve kaart": ("Cliquez pour la carte interactive", "Click for the interactive map"),
-"Toon de interactieve kaart van Stormestraat 120, Waregem (laadt Google Maps)": ("Afficher la carte interactive de Stormestraat 120, Waregem (charge Google Maps)", "Show the interactive map of Stormestraat 120, Waregem (loads Google Maps)"),
+"Klik voor de interactieve kaart van Stormestraat 120, Waregem (laadt Google Maps)": ("Cliquez pour la carte interactive de Stormestraat 120, Waregem (charge Google Maps)", "Click for the interactive map of Stormestraat 120, Waregem (loads Google Maps)"),
 "Kaart van Google met de ligging van Stormestraat 120 in Waregem": ("Carte Google indiquant Stormestraat 120 à Waregem", "Google map showing Stormestraat 120 in Waregem"),
 "Sfeerbeeld van de galerie: doeken aan de muur en een glas champagne": ("Ambiance de la galerie : des toiles au mur et une coupe de champagne", "Gallery atmosphere: canvases on the wall and a glass of champagne"),
 "Pauzeer": ("Pause", "Pause"),

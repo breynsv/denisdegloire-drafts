@@ -99,7 +99,7 @@ def seo_block(lang):
              "email": "colcon@skynet.be", "founder": {"@id": SITE + "/#person"},
              "address": {"@type": "PostalAddress", "streetAddress": "Stormestraat 120", "postalCode": "8790",
                          "addressLocality": "Waregem", "addressRegion": "West-Vlaanderen", "addressCountry": "BE"},
-             "geo": {"@type": "GeoCoordinates", "latitude": 50.8855033, "longitude": 3.4273819},
+             "geo": {"@type": "GeoCoordinates", "latitude": 50.8853554, "longitude": 3.4276592},
              "hasMap": "https://www.google.com/maps?q=Stormestraat+120,+8790+Waregem",
              "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday", "Sunday"],
                                             "opens": "14:00", "closes": "18:00"}],
