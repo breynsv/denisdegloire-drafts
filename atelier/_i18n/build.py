@@ -164,6 +164,8 @@ def translate_str(t, lang, titles, missing):
         else:
             missing.add(key)
             return t
+    if lang == "fr":  # Franse typografie: harde spatie voor ; : ? ! » en na «, zodat die nooit alleen op een regel belanden
+        new = re.sub(r" ([;:?!»])", "\u00a0\\1", new).replace("« ", "«\u00a0")
     lead = t[: len(t) - len(t.lstrip())]
     trail = t[len(t.rstrip()):]
     return lead + new + trail
