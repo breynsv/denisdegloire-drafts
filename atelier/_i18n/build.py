@@ -233,6 +233,11 @@ def main():
         sys.exit(1)
     if nl != src:
         open(p, "w", encoding="utf-8").write(nl)
+    # Variant met de inkleurende hero (versie 7 december): zelfde pagina, andere cover. Alleen NL, voor de keuze van de klant.
+    kleur_hero = open(os.path.join(HERE, "hero-kleur.html"), encoding="utf-8").read().split("-->", 1)[1].strip()
+    kleur = re.sub(r'(<section class="hero[^>]*>)<div class="cover">.*?(<div class="hero-title">)', lambda m: m.group(1) + kleur_hero + m.group(2), nl, count=1, flags=re.S)
+    assert kleur != nl, "hero niet gevonden voor kleur.html"
+    open(os.path.join(ATELIER, "kleur.html"), "w", encoding="utf-8").write(kleur)
     for lang, t in outs.items():
         d = os.path.join(ATELIER, LANGS[lang]["dir"])
         os.makedirs(d, exist_ok=True)
@@ -242,7 +247,7 @@ def main():
         print(f"Let op: {len(unused)} vertaling(en) niet meer gebruikt op de pagina:")
         for k in unused:
             print("   ", k[:100])
-    print("Klaar: atelier/fr/index.html en atelier/en/index.html")
+    print("Klaar: atelier/fr/index.html, atelier/en/index.html en atelier/kleur.html")
 
 
 if __name__ == "__main__":
