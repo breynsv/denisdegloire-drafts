@@ -11,12 +11,12 @@
   imgs.forEach(function (img) {
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'lb-open';
-    b.setAttribute('aria-label', (img.alt || 'Afbeelding') + ' — groot bekijken');
+    b.setAttribute('aria-label', (img.alt || ddgT('Afbeelding')) + ddgT(' — groot bekijken'));
     img.parentNode.insertBefore(b, img); b.appendChild(img);
   });
 
   var dlg = document.createElement('dialog');
-  dlg.className = 'lb'; dlg.setAttribute('aria-label', 'Werk in het groot');
+  dlg.className = 'lb'; dlg.setAttribute('aria-label', ddgT('Werk in het groot'));
   dlg.innerHTML =
     '<button type="button" class="lb-x" aria-label="' + ddgT('Sluiten') + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>' +
     '<div class="lb-stage"><button type="button" class="lb-nav lb-prev" aria-label="' + ddgT('Vorige') + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>' +

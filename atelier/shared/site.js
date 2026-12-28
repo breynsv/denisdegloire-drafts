@@ -18,7 +18,10 @@
     'Sluiten': ['Fermer', 'Close'],
     'Vorige': ['Précédent', 'Previous'],
     'Volgende': ['Suivant', 'Next'],
-    'Bij mensen thuis': ['Chez les collectionneurs', 'In people’s homes']
+    'Bij mensen thuis': ['Chez les collectionneurs', 'In people’s homes'],
+    'Afbeelding': ['Image', 'Image'],
+    ' — groot bekijken': [' — agrandir', ' — view large'],
+    'Werk in het groot': ['Œuvre en grand', 'Work in large view']
   };
   window.ddgT = function (nl) { var r = DICT[nl]; return r && LANG === 'fr' ? r[0] : r && LANG === 'en' ? r[1] : nl; };
 })();
