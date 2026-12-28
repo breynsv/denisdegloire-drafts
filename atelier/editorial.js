@@ -29,21 +29,30 @@
        wel pauze bij hover, focus, aanraking, buiten beeld en bij een verborgen tab; bij reduced motion wisselt hij direct, zonder animatie. */
     var every = c.dataset.auto ? +c.dataset.auto : (c.classList.contains('ec-portrait') ? 3000 : 0);
     if (every && n > 1) {
-      var tm = null, held = false, inView = false, back = null;
+      var tm = null, held = false, inView = false, back = null, user = false;
       function stop() { if (tm) { window.clearInterval(tm); tm = null; } }
-      function run() { stop(); if (!held && inView && !document.hidden) tm = window.setInterval(function () { if (document.querySelector('dialog[open]')) return; var i = idx(); go(i >= n - 1 ? 0 : i + 1); }, every); }
+      function run() { stop(); if (!user && !held && inView && !document.hidden) tm = window.setInterval(function () { if (document.querySelector('dialog[open]')) return; var i = idx(); go(i >= n - 1 ? 0 : i + 1); }, every); }
       function hold() { held = true; stop(); window.clearTimeout(back); }
       function free() { held = false; run(); }
       var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
       var bar = c.querySelector('.ed-bar') || c;
       if (fine) { bar.addEventListener('mouseenter', hold); bar.addEventListener('mouseleave', free); }
       c.addEventListener('focusin', function (e) { if (e.target.matches && e.target.matches(':focus-visible')) hold(); }); c.addEventListener('focusout', free);
-      c.addEventListener('touchstart', hold, { passive: true });
-      c.addEventListener('touchend', function () { window.clearTimeout(back); back = window.setTimeout(free, 6000); }, { passive: true });
-      pv.addEventListener('click', run); nx.addEventListener('click', run);
+      /* Wie zelf veegt of een pijl gebruikt, krijgt de controle: daarna schuift deze carrousel niet meer vanzelf. */
+      function mine() { user = true; stop(); }
+      c.addEventListener('touchstart', mine, { passive: true });
+      pv.addEventListener('click', mine); nx.addEventListener('click', mine);
       document.addEventListener('visibilitychange', run);
       if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { inView = e[0].isIntersecting; run(); }, { threshold: 0.3 }).observe(c);
     }
+  });
+
+  /* Lange teksten: onderaan een knop die sluit en terugspringt naar de titel */
+  document.querySelectorAll('.ed-long').forEach(function (d) {
+    var body = d.querySelector('summary + *'); if (!body) return;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'ed-long-x'; b.textContent = (window.ddgT || String)('Sluiten');
+    b.addEventListener('click', function () { d.open = false; d.querySelector('summary').scrollIntoView({ block: 'center' }); d.querySelector('summary').focus(); });
+    d.appendChild(b);
   });
 
   /* Quotes: een tegelijk, wisselt elke 9 s, pauzeerbaar; bij reduced motion gepauzeerd */

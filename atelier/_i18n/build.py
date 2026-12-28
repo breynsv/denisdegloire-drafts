@@ -140,6 +140,8 @@ def put_seo_and_langs(s, lang):
     s = re.sub(r'<span class="nav-langs">.*?</span>', "", s)
     # in de pil-navigatie en in het uitklapmenu op gsm, telkens na "Contact"
     s = re.sub(r'(<nav class="nav-(?:pill|drop)"[^>]*>.*?)(</nav>)', lambda m: m.group(1) + lang_links(lang) + m.group(2), s, flags=re.S)
+    s = re.sub(r'<span class="nav-cur"[^>]*>[^<]*</span>', "", s)
+    s = s.replace("<summary>Menu</summary>", f'<summary>Menu<span class="nav-cur" aria-hidden="true">{lang.upper()}</span></summary>', 1)
     s = re.sub(r'<html lang="[^"]*"', f'<html lang="{LANGS[lang]["html"]}"', s, count=1)
     return s
 
@@ -187,6 +189,7 @@ def translate(s, lang):
     wa_nl = "Hallo%20Denis%2C%20ik%20heb%20interesse%20in%20een%20werk%20op%20maat."
     from urllib.parse import quote
     s = s.replace(wa_nl, quote(SEO[lang]["wa"]))
+    s = re.sub(r"assets/kaart-google-(desktop|mobiel)(@2x)?\.webp", lambda m: f"assets/kaart-google-{m.group(1)}-{lang}{m.group(2) or ''}.webp", s)  # kaartbeeld in de eigen taal
     return s, missing
 
 
@@ -216,6 +219,7 @@ def main():
     src = open(p, encoding="utf-8").read()
     base = re.sub(r"<!-- seo:start.*?<!-- seo:end -->", "", src, flags=re.S)
     base = re.sub(r'<span class="nav-langs">.*?</span>', "", base)
+    base = re.sub(r'<span class="nav-cur"[^>]*>[^<]*</span>', "", base)
     base = re.sub(r'<meta name="description" content="[^"]*">', "", base)
     nl = put_seo_and_langs(base, "nl")
     ok = True

@@ -380,3 +380,9 @@ a[href^="tel:"]{white-space:nowrap}
  .ec-portrait .ed-bar{justify-content:flex-start}
  .ed-long summary,.ed-links a,.ed-phone a,.ed-rows dd>a,.ed-maat-cta a{display:inline-block;padding-block:.55rem}
 }
+
+/* UX-ronde 2 */
+.ed-long-x{display:block;margin:1.25rem 0 .5rem;padding:.7rem 1.2rem;border:1px solid var(--line);border-radius:999px;background:none;font:inherit;font-size:.9375rem;cursor:pointer}
+.ed-long-x:hover{border-color:var(--ink)}
+.nav-cur{opacity:.6;margin-left:.35rem;font-size:.875em}
+.map-google .map-hint{left:50%;right:auto;top:auto;bottom:2.6rem;transform:translateX(-50%)}

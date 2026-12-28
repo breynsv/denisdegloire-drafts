@@ -32,7 +32,7 @@
     var fig = img.closest('figure'), row = img.closest('.ed-works');
     if (row) {
       var ar = fig.querySelector('.ar-btn');
-      return { img: img, title: (fig.querySelector('.tt') || {}).textContent || '', meta: (row.getAttribute('aria-label') || '') + ' · ' + ((fig.querySelector('.sz') || {}).textContent || ''), ar: ar ? { glb: ar.dataset.glb, usdz: ar.dataset.usdz, alt: ar.dataset.alt } : null };
+      return { img: img, title: (fig.querySelector('.tt') || {}).textContent || '', meta: (row.getAttribute('aria-label') || '') + ' · ' + ((fig.querySelector('.sz') || {}).textContent || '') + ' · ' + (i + 1) + ' / ' + n, ar: ar ? { glb: ar.dataset.glb, usdz: ar.dataset.usdz, alt: ar.dataset.alt } : null };
     }
     return { img: img, title: ddgT('Bij mensen thuis'), meta: (i + 1) + ' / ' + n, ar: null };
   }

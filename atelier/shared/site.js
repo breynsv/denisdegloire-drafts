@@ -23,6 +23,13 @@
     ' — groot bekijken': [' — agrandir', ' — view large'],
     'Werk in het groot': ['Œuvre en grand', 'Work in large view']
   };
+  /* Taalwissel: blijf bij de sectie die in beeld is (ids zijn in alle talen gelijk) */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.lang'); if (!a) return;
+    var secs = document.querySelectorAll('main section[id], section[id]'), cur = '';
+    for (var i = 0; i < secs.length; i++) { if (secs[i].getBoundingClientRect().top <= window.innerHeight * 0.35) cur = secs[i].id; }
+    if (cur && cur !== 'top') { e.preventDefault(); window.location.href = a.getAttribute('href').split('#')[0] + '#' + cur; }
+  });
   window.ddgT = function (nl) { var r = DICT[nl], t = r && LANG === 'fr' ? r[0] : r && LANG === 'en' ? r[1] : nl; return t.replace(/(\d) (uur|h|pm|am)\b/g, '$1\u00a0$2'); };
 })();
 (function () {

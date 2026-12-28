@@ -41,7 +41,6 @@ T = {
 
 # bij mensen thuis
 "Bij mensen thuis": ("Chez les collectionneurs", "In people’s homes"),
-"Zijn doeken aan de muur bij verzamelaars. Zo groot en zo kleurrijk worden ze in een echte kamer. Acht op de tien nieuwe kopers zagen zijn werk eerst bij iemand thuis.": ("Ses toiles aux murs de collectionneurs. Les photos montrent leur format et leurs couleurs dans une vraie pièce. Huit nouveaux acheteurs sur dix ont d’abord vu son travail chez quelqu’un.", "His canvases on collectors’ walls. The photos show how large and colourful they are in a real room. Eight out of ten new buyers first saw his work in someone’s home."),
 "Doeken bij mensen thuis": ("Toiles chez des collectionneurs", "Canvases in people’s homes"),
 "Foto’s van doeken bij mensen thuis, scroll opzij": ("Photos de toiles chez des collectionneurs, faites défiler", "Photos of canvases in people’s homes, scroll sideways"),
 "Vorige foto": ("Photo précédente", "Previous photo"),
@@ -69,9 +68,7 @@ T = {
 
 # werken
 "Twee reeksen": ("Deux séries", "Two series"),
-"Met de ene hand laat hij de verf druipen, met de andere bouwt hij kleuren op in geometrische patronen. Alle doeken zijn originelen, acryl op doek. Prijs en beschikbaarheid op aanvraag.": ("D’une main, il laisse couler la peinture ; de l’autre, il construit la couleur en motifs géométriques. Toutes les toiles sont des originaux, acrylique sur toile. Prix et disponibilité sur demande.", "With one hand he lets the paint drip, with the other he builds up colour in geometric patterns. All canvases are originals, acrylic on canvas. Price and availability on request."),
 "Kies een reeks": ("Choisissez une série", "Choose a series"),
-"Groot, explosief, verzadigd van kleur.": ("Grand, explosif, saturé de couleur.", "Large, explosive, saturated with colour."),
 "Strakke rasters van kleurblokjes.": ("Des grilles nettes de petits blocs de couleur.", "Crisp grids of small colour blocks."),
 "Vorige werken": ("Œuvres précédentes", "Previous works"),
 "Volgende werken": ("Œuvres suivantes", "Next works"),
@@ -86,7 +83,6 @@ T = {
 "3. Schilderen": ("3. La peinture", "3. Painting"),
 "Denis schildert het doek in zijn atelier in Waregem.": ("Denis peint la toile dans son atelier à Waregem.", "Denis paints the canvas in his studio in Waregem."),
 "4. Ophangen": ("4. L’accrochage", "4. Hanging"),
-"Het werk komt naar je toe en krijgt zijn plek aan je muur.": ("L’œuvre vient chez vous et trouve sa place sur votre mur.", "The work comes to you and finds its place on your wall."),
 "Vraag een werk op maat via WhatsApp": ("Demandez une œuvre sur mesure via WhatsApp", "Ask about a commission on WhatsApp"),
 "of bel": ("ou appelez le", "or call"),
 
@@ -123,7 +119,6 @@ T = {
 "VEDIA, op YouTube.": ("VEDIA, sur YouTube.", "VEDIA, on YouTube."),
 
 # bezoekers
-"Bezoekers poseren bij zijn werk. Reacties onder meer van Luk Wyns, screenwriter, producer en acteur.": ("Des visiteurs posent avec ses œuvres. Parmi les témoignages, celui de Luk Wyns, scénariste, producteur et acteur.", "Visitors pose with his work. Among those quoted: Luk Wyns, screenwriter, producer and actor."),
 "Pascale Platel met een kleurrijke sjaal voor een zwart werk van Denis De Gloire met druppels en spatten": ("Pascale Platel avec un foulard coloré devant une œuvre noire de Denis De Gloire, faite de gouttes et d’éclaboussures", "Pascale Platel in a colourful scarf in front of a black work by Denis De Gloire with drips and splatters"),
 "Luk Wyns bij een werk van Denis De Gloire": ("Luk Wyns devant une œuvre de Denis De Gloire", "Luk Wyns with a work by Denis De Gloire"),
 "Greet Rouffaer met een werk van Denis De Gloire": ("Greet Rouffaer avec une œuvre de Denis De Gloire", "Greet Rouffaer with a work by Denis De Gloire"),
@@ -142,13 +137,20 @@ T = {
 "Zwart-witportret van Denis De Gloire met gekruiste armen voor rekken vol verfpotten": ("Portrait noir et blanc de Denis De Gloire, bras croisés, devant des étagères pleines de pots de peinture", "Black-and-white portrait of Denis De Gloire, arms crossed, in front of shelves full of paint pots"),
 "Denis De Gloire in zwart-wit naast een groot doek met een gedripte ster in zijn atelier": ("Denis De Gloire en noir et blanc à côté d’une grande toile avec une étoile en dripping, dans son atelier", "Denis De Gloire in black and white next to a large canvas with a dripped star in his studio"),
 "Denis De Gloire in zwart-wit aan het werk voor rekken vol verfflessen in zijn atelier": ("Denis De Gloire en noir et blanc au travail devant des étagères pleines de flacons de peinture, dans son atelier", "Denis De Gloire in black and white at work in front of shelves full of paint bottles in his studio"),
-"Begonnen waar Pollock stopte. Zoon van een huisschilder en een verfwinkelhoudster, zelfgeleerd.": ("Il a commencé là où Pollock s’est arrêté. Fils d’un peintre en bâtiment et d’une marchande de couleurs, autodidacte.", "Starting where Pollock stopped. Son of a house painter and a paint shop owner, self-taught."),
-"Op zijn tiende zag hij een reproductie van Jackson Pollock, en het liet hem niet meer los. Hij was soldaat, bokser, cafébaas en organisator van boksgala’s voor hij schilder werd. De galeries wilden hem niet, dus verkocht hij zijn werk zelf: sindsdien gingen meer dan tweeduizend doeken de deur uit. Zijn drippings bouwt hij op in meerdere sessies, met aluminiumverf als hommage aan Pollock.": ("À dix ans, il découvre une reproduction de Jackson Pollock, et elle ne le quitte plus. Il a été soldat, boxeur, patron de café et organisateur de galas de boxe avant de devenir peintre. Les galeries ne voulaient pas de lui, alors il a vendu son travail lui-même : depuis, plus de deux mille toiles ont quitté l’atelier. Il construit ses drippings en plusieurs séances, avec de la peinture aluminium en hommage à Pollock.", "At ten he saw a reproduction of Jackson Pollock, and it never let go of him. He was a soldier, a boxer, a café owner and an organiser of boxing galas before he became a painter. The galleries didn’t want him, so he sold his work himself: since then, more than two thousand canvases have gone out the door. He builds up his drippings over several sessions, using aluminium paint as a tribute to Pollock."),
-"Geboren op zestig meter van Claessens, het Waregemse linnen waarop de halve naoorlogse kunstgeschiedenis werd geschilderd. Hij groeide op in de verfwinkel van zijn ouders.": ("Né à soixante mètres de Claessens, le fabricant waregemois de toile de lin sur laquelle a été peinte la moitié de l’histoire de l’art d’après-guerre. Il a grandi dans le magasin de peinture de ses parents.", "Born sixty metres from Claessens, the Waregem linen maker whose canvas half of post-war art history was painted on. He grew up in his parents’ paint shop."),
-"Tribute to Pollock bij diens 100e verjaardag. Denis: “4000 people visiting the expo. We sold more than 30 canvases.”": ("Tribute to Pollock pour le centenaire de sa naissance. Denis : “4000 people visiting the expo. We sold more than 30 canvases.”", "Tribute to Pollock, marking the centenary of his birth. Denis: “4000 people visiting the expo. We sold more than 30 canvases.”"),
 "Monumentale reeks, tentoongesteld in de Belforttoren van Brugge.": ("Série monumentale, exposée au beffroi de Bruges.", "Monumental series, exhibited in the Belfry of Bruges."),
 "In de stad": ("Dans la ville", "In public places"),
 "Werk van Denis hangt onder meer in het stadhuis van Waregem.": ("Des œuvres de Denis sont notamment accrochées à l’hôtel de ville de Waregem.", "Works by Denis hang in Waregem town hall, among other places."),
+
+# herschreven na de tekstcontrole (28 dec)
+'Zo hangen zijn doeken bij verzamelaars thuis. Op de foto’s zie je hoe groot en kleurrijk ze in een echte kamer zijn.': ('Voici ses toiles chez des collectionneurs. Les photos montrent leur format et leurs couleurs dans une vraie pièce.', 'This is how his canvases hang in collectors’ homes. The photos show how large and colourful they are in a real room.'),
+'Denis werkt in twee reeksen: drippings en geometrische doeken. Alle doeken zijn originelen, acryl op doek. Prijs en beschikbaarheid op aanvraag.': ('Denis travaille en deux séries : des drippings et des toiles géométriques. Toutes les toiles sont des originaux, acrylique sur toile. Prix et disponibilité sur demande.', 'Denis works in two series: drip paintings and geometric canvases. All canvases are originals, acrylic on canvas. Price and availability on request.'),
+'Gedruppelde en gegoten verf, in felle kleuren.': ('De la peinture coulée et projetée, en couleurs vives.', 'Dripped and poured paint in vivid colours.'),
+'Daarna hangt het werk bij jou thuis.': ('Ensuite, l’œuvre est accrochée chez vous.', 'Then the work hangs in your home.'),
+'Bezoekers poseren bij zijn werk, onder wie Luk Wyns, scenarist, producer en acteur.': ('Des visiteurs posent avec ses œuvres, parmi lesquels Luk Wyns, scénariste, producteur et acteur.', 'Visitors pose with his work, among them Luk Wyns, screenwriter, producer and actor.'),
+'Zoon van een huisschilder en een verfwinkelhoudster. Schilderen leerde hij zichzelf.': ('Fils d’un peintre en bâtiment et d’une marchande de couleurs. La peinture, il l’a apprise seul.', 'Son of a house painter and a paint shop owner. He taught himself to paint.'),
+'Als jongen zag hij een reproductie van Jackson Pollock, en die liet hem niet meer los. Vóór hij schilder werd, was hij soldaat en bokser, had hij een café en organiseerde hij boksgala’s. Zijn werk verkoopt hij zelf, al meer dan tweeduizend doeken. Zijn drippings bouwt hij op in meerdere sessies, met aluminiumverf als hommage aan Pollock.': ('Enfant, il découvre une reproduction de Jackson Pollock, et elle ne le quitte plus. Avant de devenir peintre, il a été soldat et boxeur, a tenu un café et organisé des galas de boxe. Il vend lui-même son travail : plus de deux mille toiles à ce jour. Il construit ses drippings en plusieurs séances, avec de la peinture aluminium en hommage à Pollock.', 'As a boy he saw a reproduction of Jackson Pollock, and it never let go of him. Before he became a painter, he was a soldier and a boxer, ran a café and organised boxing galas. He sells his work himself: more than two thousand canvases so far. He builds up his drippings over several sessions, using aluminium paint as a tribute to Pollock.'),
+'Geboren in Waregem, op zestig meter van linnenfabrikant Claessens. Hij groeide op in de verfwinkel van zijn ouders.': ('Né à Waregem, à soixante mètres du fabricant de toile de lin Claessens. Il a grandi dans le magasin de peinture de ses parents.', 'Born in Waregem, sixty metres from the linen maker Claessens. He grew up in his parents’ paint shop.'),
+'Tribute to Pollock, bij Pollocks honderdste geboortedag. Denis: “4000 people visiting the expo. We sold more than 30 canvases.”': ('Exposition « Tribute to Pollock », pour le centenaire de la naissance de Pollock. Denis : “4000 people visiting the expo. We sold more than 30 canvases.”', 'Tribute to Pollock, marking the centenary of Pollock’s birth. Denis: “4000 people visiting the expo. We sold more than 30 canvases.”'),
 
 # contact en voet
 "Een vraag over een werk, een bezoek of een opdracht? Bel of schrijf gerust.": ("Une question sur une œuvre, une visite ou une commande ? N’hésitez pas à appeler ou à écrire.", "A question about a work, a visit or a commission? Feel free to call or write."),
@@ -172,7 +174,7 @@ KEEP = {
 "“…he seems to have picked up where Pollock left off and done him better.”",
 "“De kunstenaar die je kent van de steenweg”", "“L'Album” de Denis De Gloire, artiste peintre",
 "The art of raw expression", "Your daily dose of dopamine", "Luk Wyns, screenwriter, producer, actor", "Joy in every hue",
-"Pick your palette", "Antiques and eccentricies Dealer",
+"Pick your palette", "Antiques and eccentricities Dealer",
 "Pascale Platel", "Luk Wyns", "Greet Rouffaer", "Leen den Dievel", "Ruben Van Gucht", "Bie Baert", "NL", "FR", "EN",
 }
 
