@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://www.denisdegloire.be/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://www.denisdegloire.be/"/>
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://www.denisdegloire.be/fr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.denisdegloire.be/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.denisdegloire.be/"/>
+    <image:image><image:loc>https://www.denisdegloire.be/assets/elian/hero-atelier-2400.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.denisdegloire.be/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://www.denisdegloire.be/"/>
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://www.denisdegloire.be/fr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.denisdegloire.be/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.denisdegloire.be/"/>
+    <image:image><image:loc>https://www.denisdegloire.be/assets/elian/hero-atelier-2400.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.denisdegloire.be/en/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://www.denisdegloire.be/"/>
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://www.denisdegloire.be/fr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.denisdegloire.be/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.denisdegloire.be/"/>
+    <image:image><image:loc>https://www.denisdegloire.be/assets/elian/hero-atelier-2400.jpg</image:loc></image:image>
+  </url>
+</urlset>

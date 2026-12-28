@@ -1,5 +1,6 @@
 (function () {
   'use strict';
+  var ddgT = window.ddgT || function (s) { return s; };
   /* Klik op een werk of interieurfoto: het groot bekijken. <dialog> met focus-trap, Escape, pijltjes en swipe. */
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var SELECTORS = '.ed-works figure > img, #thuis .ec-slide > img';
@@ -17,10 +18,10 @@
   var dlg = document.createElement('dialog');
   dlg.className = 'lb'; dlg.setAttribute('aria-label', 'Werk in het groot');
   dlg.innerHTML =
-    '<button type="button" class="lb-x" aria-label="Sluiten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>' +
-    '<div class="lb-stage"><button type="button" class="lb-nav lb-prev" aria-label="Vorige"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>' +
+    '<button type="button" class="lb-x" aria-label="' + ddgT('Sluiten') + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>' +
+    '<div class="lb-stage"><button type="button" class="lb-nav lb-prev" aria-label="' + ddgT('Vorige') + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>' +
     '<img class="lb-img" alt="" decoding="async">' +
-    '<button type="button" class="lb-nav lb-next" aria-label="Volgende"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>' +
+    '<button type="button" class="lb-nav lb-next" aria-label="' + ddgT('Volgende') + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>' +
     '<div class="lb-cap"><p class="lb-t"></p><p class="lb-m"></p></div>';
   document.body.appendChild(dlg);
   var im = dlg.querySelector('.lb-img'), tt = dlg.querySelector('.lb-t'), mm = dlg.querySelector('.lb-m'), arb = dlg.querySelector('.lb-ar');
@@ -33,7 +34,7 @@
       var ar = fig.querySelector('.ar-btn');
       return { img: img, title: (fig.querySelector('.tt') || {}).textContent || '', meta: (row.getAttribute('aria-label') || '') + ' · ' + ((fig.querySelector('.sz') || {}).textContent || ''), ar: ar ? { glb: ar.dataset.glb, usdz: ar.dataset.usdz, alt: ar.dataset.alt } : null };
     }
-    return { img: img, title: 'Bij mensen thuis', meta: (i + 1) + ' / ' + n, ar: null };
+    return { img: img, title: ddgT('Bij mensen thuis'), meta: (i + 1) + ' / ' + n, ar: null };
   }
   function show(i) {
     k = (i + list.length) % list.length;

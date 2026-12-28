@@ -358,3 +358,12 @@ html.lb-lock body{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 .ed-long>div{margin-top:1rem;max-width:60ch}
 .ed-long>div p{margin:0 0 .9rem}
 .ed-long>div h3{font-size:1.0625rem;font-weight:500;margin:1.4rem 0 .4rem}
+
+/* Taalkeuze NL / FR / EN in de navigatie (gemaakt door _i18n/build.py) */
+.nav-langs{display:flex;align-items:center;gap:0;margin-left:.35rem;padding-left:.35rem;border-left:1px solid var(--nav-bd)}
+.nav-pill .nav-langs a{padding:.6rem .55rem;font-size:.875rem;letter-spacing:.02em;opacity:.6}
+.nav-langs a[aria-current]{opacity:1;font-weight:500}
+.nav-langs a:hover{opacity:1}
+.nav-drop .nav-langs{margin:.35rem 0 0;padding:.35rem 0 0;border-left:0;border-top:1px solid var(--nav-bd)}
+.nav-drop .nav-langs a{flex:1;justify-content:center;opacity:.6}
+.nav-drop .nav-langs a[aria-current]{opacity:1}
