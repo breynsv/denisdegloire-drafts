@@ -12,3 +12,6 @@ Bestanden voor de livegang van www.denisdegloire.be. Ze doen niets zolang de sit
 - Prijs-FAQ in gewone tekst ("Wat kost een schilderij?"), vraagt prijsklassen van Denis.
 - Wikidata-item en een Wikipedia-pagina; daarna toevoegen aan `sameAs` in `build.py`.
 - Vermeldingen op Visit Waregem, uitinvlaanderen.be, artsite.be.
+
+## Favicon
+`favicon.ico` uit deze map ook in de root van de live site zetten (browsers vragen /favicon.ico op).
