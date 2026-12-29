@@ -386,3 +386,8 @@ a[href^="tel:"]{white-space:nowrap}
 .ed-long-x:hover{border-color:var(--ink)}
 .nav-cur{opacity:.6;margin-left:.35rem;font-size:.875em}
 .map-google .map-hint{left:50%;right:auto;top:auto;bottom:2.6rem;transform:translateX(-50%)}
+
+/* Over Denis: atelierfilm als smalle band over de volle breedte, onder de tekst */
+.ed>.ed-film{grid-column:1/-1;grid-row:3;position:relative;margin:clamp(3rem,6vw,5rem) calc(var(--m)*-1) 0;background:#141414;aspect-ratio:7/2;overflow:hidden}
+.ed-film video{object-position:50% 42%}
+@media (max-width:900px){.ed>.ed-film{margin-top:2.5rem;aspect-ratio:16/9}}
